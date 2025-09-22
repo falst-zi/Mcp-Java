@@ -1,0 +1,39 @@
+server:
+  port: 9000
+# Using spring-ai-starter-mcp-server-webmvc
+spring:
+  main:
+    banner-mode: off # 表示关闭 Spring Boot 启动时的横幅显示。保持控制台输出简洁
+    web-application-type: none # none 启动方式 不启动web容器
+  ai:
+    mcp:
+      server:
+        stdio: true
+        name: email-webmvc-server
+        version: 1.0.0
+        type: SYNC
+        instructions: "这个服务器提供邮件发送的工具和资源"
+        sse-message-endpoint: /mcp/messages
+        capabilities:
+          tool: true
+          resource: true
+          prompt: true
+          completion: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com} # 指定邮件服务器的主机名，这里默认是smtp.qq.com，表示使用的是腾讯的SMTP服务器。
+    port: ${MAIL_PORT:587} # 456也行
+    username: ${MAIL_NAME:} # xxxx@qq.com  这里是发送者
+    password: ${MAIL_PASSWORD:}  # 授权码
+    properties: # 其他配置
+      mail:
+        smtp:
+          socketFactoryClass: javax.net.ssl.SSLSocketFactory # 指定SSL Socket工厂类，用于创建加密的邮件连接。
+          auto: true # 设置为true表示启用自动连接。
+          starttls: # 配置STARTTLS加密连接
+            enable: true # 设置为true表示启用STARTTLS。
+            required: true # 设置为true表示STARTTLS是必需的，如果不可用，则会抛出异常。
+            ssl:
+              enable: false
+    #        debug: true  # 开启调试日志，查看详细错误
+    default-encoding: UTF-8 # 设置邮件内容的默认编码格式为UTF-8 默认就是UTF-8
